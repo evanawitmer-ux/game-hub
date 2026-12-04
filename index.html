@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Hub</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10131c;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #191e2b;
+  padding: 24px;
+  text-align: center;
+  border-bottom: 2px solid #30384b;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 34px;
+  color: #54b5ff;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 16px;
+  background: #191e2b;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #54b5ff;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px;
+}
+
+h2 {
+  margin-top: 30px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.game {
+  background: #202738;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.game:hover {
+  transform: translateY(-5px);
+}
+
+.game img {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+}
+
+.game h3 {
+  padding: 0 15px;
+}
+
+.game p {
+  padding: 0 15px 12px;
+  color: #aab5c8;
+  font-size: 13px;
+}
+
+#player {
+  display: none;
+  margin-top: 30px;
+  background: #202738;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+#player iframe {
+  width: 100%;
+  height: 650px;
+  border: none;
+  background: black;
+}
+
+.player-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+button {
+  background: #1689e8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #8290a7;
+  padding: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>GAME HUB</h1>
+  <p>Your gaming collection</p>
+</header>
+
+<nav>
+  <a href="#sports">Sports</a>
+  <a href="#racing">Racing</a>
+  <a href="#arcade">Arcade</a>
+</nav>
+
+<main class="container">
+
+  <h2 id="sports">Sports Games</h2>
+  <div class="games">
+
+    <div class="game" onclick="openGame('Retro Bowl', 'YOUR_RETRO_BOWL_EMBED_URL')">
+      <img src="https://placehold.co/600x300/202738/54b5ff?text=Retro+Bowl">
+      <h3>Retro Bowl</h3>
+      <p>Football</p>
+    </div>
+
+  </div>
+
+  <h2 id="racing">Racing Games</h2>
+  <div class="games">
+    <div class="game">
+      <img src="https://placehold.co/600x300/202738/54b5ff?text=Racing">
+      <h3>More Games Coming Soon</h3>
+      <p>Racing</p>
+    </div>
+  </div>
+
+  <h2 id="arcade">Arcade Games</h2>
+  <div class="games">
+    <div class="game">
+      <img src="https://placehold.co/600x300/202738/54b5ff?text=Arcade">
+      <h3>More Games Coming Soon</h3>
+      <p>Arcade</p>
+    </div>
+  </div>
+
+  <section id="player">
+    <div class="player-top">
+      <h2 id="gameTitle">Game</h2>
+      <button onclick="closeGame()">Close Game</button>
+    </div>
+
+    <iframe id="gameFrame" allowfullscreen></iframe>
+  </section>
+
+</main>
+
+<footer>
+  GAME HUB
+</footer>
+
+<script>
+function openGame(name, url) {
+  if (!url || url.startsWith("YOUR_")) {
+    alert("This game has not been configured yet.");
+    return;
+  }
+
+  document.getElementById("gameTitle").textContent = name;
+  document.getElementById("gameFrame").src = url;
+  document.getElementById("player").style.display = "block";
+
+  document.getElementById("player").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function closeGame() {
+  document.getElementById("gameFrame").src = "";
+  document.getElementById("player").style.display = "none";
+}
+</script>
+
+</body>
+</html>
